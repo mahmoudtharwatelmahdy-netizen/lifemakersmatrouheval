@@ -1651,20 +1651,26 @@
 
           const remote = snap.data() || {};
           const remoteTime = Number(remote.updatedAt || 0);
-          if (remoteTime > Number(appState.updatedAt || 0)) {
-            isApplyingRemoteSnapshot = true;
-            appState = {
-              ...appState,
-              superAdminCode: (remote.superAdminCode || appState.superAdminCode).trim().toUpperCase(),
-              activeMonth: (remote.activeMonth || appState.activeMonth).trim(),
-              tracks: Array.isArray(remote.tracks) && remote.tracks.length ? remote.tracks : appState.tracks,
-              members: Array.isArray(remote.members) ? remote.members.map(normalizeMemberObject) : appState.members,
-              criteria: Array.isArray(remote.criteria) && remote.criteria.length ? remote.criteria : appState.criteria,
-              design: { ...appState.design, ...(remote.design || {}) },
-              submissions: Array.isArray(remote.submissions) ? remote.submissions : appState.submissions,
-              updatedAt: remoteTime
-            };
-            localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(appState));
+const remote = snap.data() || {};
+    const remoteTime = Number(remote.updatedAt || 0);
+    if (remoteTime >= Number(appState.updatedAt || 0) || !appState._syncedFromCloud) {
+      isApplyingRemoteSnapshot = true;
+      const rawMembers = Array.isArray(remote.members)
+        ? remote.members
+        : (remote.members && typeof remote.members === 'object' ? Object.values(remote.members) : null);
+      appState = {
+        ...appState,
+        superAdminCode: (remote.superAdminCode || appState.superAdminCode).trim().toUpperCase(),
+        activeMonth: (remote.activeMonth || appState.activeMonth).trim(),
+        tracks: Array.isArray(remote.tracks) && remote.tracks.length ? remote.tracks : appState.tracks,
+        members: rawMembers ? rawMembers.map(normalizeMemberObject) : appState.members,
+        criteria: Array.isArray(remote.criteria) && remote.criteria.length ? remote.criteria : appState.criteria,
+        design: { ...appState.design, ...(remote.design || {}) },
+        submissions: Array.isArray(remote.submissions) ? remote.submissions : appState.submissions,
+        updatedAt: remoteTime || Date.now(),
+        _syncedFromCloud: true
+      };
+      localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(appState));
 
             if (currentSession && currentSession.type === 'member') {
               const updatedMe = appState.members.find(m => m.id === currentSession.member.id);
