@@ -155,15 +155,16 @@
       <div class="bg-brandNavy text-white px-6 py-6">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-brandGold/50 flex items-center justify-center shrink-0">
-              <svg viewBox="0 0 24 24" class="w-6 h-6 text-brandGold" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-brandGold/50 flex items-center justify-center shrink-0 overflow-hidden">
+              <svg id="gate-default-brand-svg" viewBox="0 0 24 24" class="w-6 h-6 text-brandGold" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                 <path d="m9 12 2 2 4-4"/>
               </svg>
+              <img id="gate-custom-brand-logo-img" src="" alt="شعار المؤسسة" class="w-full h-full object-contain hidden" />
             </div>
             <div>
               <span class="text-[11px] font-extrabold text-amber-300 block">صناع الحياة — مطروح 2027</span>
-              <h2 class="text-lg sm:text-xl font-black leading-snug">بوابة الدخول ونظام الصلاحيات</h2>
+              <h2 id="gate-main-title" class="text-lg sm:text-xl font-black leading-snug">بوابة الدخول ونظام الصلاحيات</h2>
             </div>
           </div>
           <span id="gate-sync-badge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40 shrink-0">
@@ -306,7 +307,7 @@
   <main id="main-app-content" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
     <!-- =================================================================== -->
-    <!-- بطاقة الصلاحيات الممنوحة للمستخدم فور دخوله بالكود (الميزة المضافة)  -->
+    <!-- بطاقة الصلاحيات الممنوحة للمستخدم فور دخوله بالكود                   -->
     <!-- =================================================================== -->
     <section id="granted-permissions-panel" class="fallback-card bg-white rounded-3xl border-2 border-brandGold/50 shadow-sm overflow-hidden animate-panel no-print">
       <div class="bg-gradient-to-l from-slate-50 via-amber-50/50 to-white px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -346,7 +347,7 @@
         </div>
       </div>
 
-      <!-- شبكة عرض الصلاحيات الـ 8 (المفعّلة وغير المتاحة) -->
+      <!-- شبكة عرض الصلاحيات (المفعّلة وغير المتاحة) -->
       <div id="perm-card-details-body" class="p-5 sm:px-6 space-y-4">
         <div id="granted-permissions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
 
@@ -471,7 +472,7 @@
       <div id="always-visible-criteria-card" class="fallback-card bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
         <div class="px-5 sm:px-6 py-4 bg-slate-50/90 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-brandNavy text-amber-300 flex items-center justify-center shrink-0 font-black text-sm">
+            <div id="public-criteria-count-badge" class="w-9 h-9 rounded-xl bg-brandNavy text-amber-300 flex items-center justify-center shrink-0 font-black text-sm">
               15
             </div>
             <div>
@@ -662,7 +663,7 @@
           </span>
         </div>
         <p class="text-xs text-slate-500">
-          يمكنك هنا تعيين أو تغيير الكود الخاص بك كسوبر أدمن، مع حفظه وتحديثه فوراً.
+          يمكنك هنا تعيين أو تغيير الكود الخاص بك كسوبر أدمن، مع حفظه وتحديثه فوراً في السحابة.
         </p>
         <div class="flex flex-col sm:flex-row gap-2.5 max-w-xl">
           <input type="text" id="superadmin-code-input"
@@ -681,7 +682,7 @@
           <div>
             <h3 class="text-base font-black text-brandNavy">المزامنة الفورية عبر السحابة (Firebase Firestore)</h3>
             <p class="text-xs text-slate-500 mt-0.5">
-              عند ربط مشروع Firebase وتفعيل المزامنة السحابية، أي كود تضيفه أو تعدله أو تحذفه وأي إعداد يتغير يظهر لجميع المستخدمين في نفس اللحظة.
+              عند ربط مشروع Firebase وتفعيل المزامنة السحابية، أي كود تضيفه أو تعدله أو تحذفه وأي إعداد أو شعار يتغير يظهر لجميع المستخدمين في نفس اللحظة.
             </p>
           </div>
           <label class="inline-flex items-center gap-2 text-xs font-extrabold text-slate-800 cursor-pointer">
@@ -934,7 +935,7 @@
         </div>
       </div>
 
-      <!-- بطاقات مقارنة النتائج الثلاث: التقييم الذاتي vs تقييم المسؤول vs الفارق / المتوسط -->
+      <!-- بطاقات مقارنة النتائج -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
         <div class="bg-white rounded-xl p-3 border border-slate-200/80">
           <div class="text-[11px] font-bold text-slate-500">تقييم الشخص لنفسه</div>
@@ -956,7 +957,7 @@
 
       <!-- شريط أدوات سريع للمسؤول لتعبئة الدرجات أو الموازنة -->
       <div id="review-quick-tools" class="flex flex-wrap items-center justify-between gap-2 bg-amber-50/70 border border-amber-200 rounded-2xl px-4 py-2.5 no-print">
-        <span class="text-xs font-extrabold text-amber-950">قيّم كل بند من الـ 15 بنداً بالأسفل مقارنةً بتقييم العضو لنفسه:</span>
+        <span class="text-xs font-extrabold text-amber-950">قيّم كل بند من البنود بالأسفل مقارنةً بتقييم العضو لنفسه:</span>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="copySelfScoresToManager()"
             class="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-[11px] font-extrabold transition">
@@ -1042,7 +1043,7 @@
         </div>
 
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
-          <label class="block font-extrabold text-slate-700">رفع شعار مخصص (اختياري):</label>
+          <label class="block font-extrabold text-slate-700">رفع شعار مخصص (يتم مزامنته تلقائياً للجميع عبر السحابة):</label>
           <div class="flex items-center gap-2">
             <input type="file" id="design-logo-file" accept="image/*" onchange="handleCustomLogoUpload(event)"
               class="text-[11px] font-semibold flex-1" />
@@ -1192,7 +1193,8 @@
       subtitle: 'نظام متابعة الأداء الشهري وإدارة الملفات والبنود والتقارير الرسمية',
       primaryColor: '#0b2545',
       accentColor: '#d99b16',
-      bgColor: '#f4f6fa'
+      bgColor: '#f4f6fa',
+      customLogo: ''
     };
 
     const DEFAULT_SUPER_ADMIN_CODE = 'OWNER-2027-MATROUH';
@@ -1209,16 +1211,17 @@
       updatedAt: Date.now()
     };
 
-   let cloudSettings = {
-  enabled: true,
-  configText: '{"apiKey":"AIzaSyC65x0UWCfCygV9AaUypbNNdkdu8pOcu0s","authDomain":"lmf-matrouh-2027.firebaseapp.com","projectId":"lmf-matrouh-2027","storageBucket":"lmf-matrouh-2027.firebasestorage.app","messagingSenderId":"38836954662","appId":"1:38836954662:web:b664a0da9808143f3a68e7","measurementId":"G-QYDVRNXKBK"}'
-};
+    let cloudSettings = {
+      enabled: true,
+      configText: '{"apiKey":"AIzaSyC65x0UWCfCygV9AaUypbNNdkdu8pOcu0s","authDomain":"lmf-matrouh-2027.firebaseapp.com","projectId":"lmf-matrouh-2027","storageBucket":"lmf-matrouh-2027.firebasestorage.app","messagingSenderId":"38836954662","appId":"1:38836954662:web:b664a0da9808143f3a68e7","measurementId":"G-QYDVRNXKBK"}'
+    };
 
     let firestoreDb = null;
     let firestoreUnsubscribe = null;
     let isApplyingRemoteSnapshot = false;
 
     let currentSession = null;
+    let currentViewMode = 'member';
     let activeReviewSubmissionId = null;
     let draftCriteriaScores = {};
     let draftCriteriaNotes = {};
@@ -1334,7 +1337,7 @@
         return;
       }
 
-      const member = appState.members.find(m => (m.code || '').trim().toUpperCase() === rawCode.trim().toUpperCase());
+      const member = appState.members.find(m => (m.code || '').trim().toUpperCase() === rawCode);
       if (!member) {
         errEl.textContent = 'الكود غير صحيح أو غير مسجل.';
         errEl.classList.remove('hidden');
@@ -1563,6 +1566,7 @@
 
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.STATE);
+        const legacyLogo = localStorage.getItem(STORAGE_KEYS.CUSTOM_LOGO) || '';
         if (raw) {
           const parsed = JSON.parse(raw);
           const loadedCriteria = Array.isArray(parsed.criteria) && parsed.criteria.length
@@ -1573,6 +1577,11 @@
             ? parsed.members
             : JSON.parse(JSON.stringify(DEFAULT_MEMBERS));
 
+          const mergedDesign = { ...DEFAULT_DESIGN, ...(parsed.design || {}) };
+          if (!mergedDesign.customLogo && legacyLogo) {
+            mergedDesign.customLogo = legacyLogo;
+          }
+
           appState = {
             superAdminCode: (parsed.superAdminCode || DEFAULT_SUPER_ADMIN_CODE).trim().toUpperCase(),
             mode: parsed.mode || 'member',
@@ -1580,10 +1589,12 @@
             tracks: Array.isArray(parsed.tracks) && parsed.tracks.length ? parsed.tracks : [...DEFAULT_TRACKS],
             members: rawMembers.map(normalizeMemberObject),
             criteria: loadedCriteria,
-            design: { ...DEFAULT_DESIGN, ...(parsed.design || {}) },
+            design: mergedDesign,
             submissions: Array.isArray(parsed.submissions) ? parsed.submissions : [],
             updatedAt: Number(parsed.updatedAt || Date.now())
           };
+        } else if (legacyLogo) {
+          appState.design.customLogo = legacyLogo;
         }
       } catch (err) {
         console.error('Error loading local state:', err);
@@ -1607,6 +1618,38 @@
         .replace(/,\s*([}\]])/g, '$1');
 
       return JSON.parse(jsonLike);
+    }
+
+    function refreshAllOpenViewsFromState() {
+      applyDesignToDOM();
+      syncMonthLabels();
+      renderPublicCriteriaShowcase();
+
+      const tracksModal = document.getElementById('tracks-modal');
+      if (tracksModal && !tracksModal.classList.contains('hidden')) renderTracksList();
+
+      const membersModal = document.getElementById('members-modal');
+      if (membersModal && !membersModal.classList.contains('hidden')) renderMembersList('members-list-container');
+
+      const criteriaModal = document.getElementById('criteria-modal');
+      if (criteriaModal && !criteriaModal.classList.contains('hidden')) renderCriteriaEditor();
+
+      if (!currentSession) return;
+
+      applyPermissionsToHeader();
+      renderGrantedPermissionsPanel();
+
+      if (currentViewMode === 'superadmin' && currentSession.type !== 'superadmin') {
+        switchMode(hasPermission('viewDashboard') ? 'admin' : 'member');
+      } else if (currentViewMode === 'admin' && !hasPermission('viewDashboard')) {
+        switchMode('member');
+      } else if (currentViewMode === 'member') {
+        renderMemberEntryView();
+      } else if (currentViewMode === 'admin') {
+        renderAdminDashboard();
+      } else if (currentViewMode === 'superadmin') {
+        renderSuperAdminView();
+      }
     }
 
     function initCloudSyncFromSavedConfig(showStatusToast = false) {
@@ -1651,26 +1694,34 @@
 
           const remote = snap.data() || {};
           const remoteTime = Number(remote.updatedAt || 0);
-const remote = snap.data() || {};
-    const remoteTime = Number(remote.updatedAt || 0);
-    if (remoteTime >= Number(appState.updatedAt || 0) || !appState._syncedFromCloud) {
-      isApplyingRemoteSnapshot = true;
-      const rawMembers = Array.isArray(remote.members)
-        ? remote.members
-        : (remote.members && typeof remote.members === 'object' ? Object.values(remote.members) : null);
-      appState = {
-        ...appState,
-        superAdminCode: (remote.superAdminCode || appState.superAdminCode).trim().toUpperCase(),
-        activeMonth: (remote.activeMonth || appState.activeMonth).trim(),
-        tracks: Array.isArray(remote.tracks) && remote.tracks.length ? remote.tracks : appState.tracks,
-        members: rawMembers ? rawMembers.map(normalizeMemberObject) : appState.members,
-        criteria: Array.isArray(remote.criteria) && remote.criteria.length ? remote.criteria : appState.criteria,
-        design: { ...appState.design, ...(remote.design || {}) },
-        submissions: Array.isArray(remote.submissions) ? remote.submissions : appState.submissions,
-        updatedAt: remoteTime || Date.now(),
-        _syncedFromCloud: true
-      };
-      localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(appState));
+
+          if (remoteTime > Number(appState.updatedAt || 0) || !appState._syncedFromCloud) {
+            isApplyingRemoteSnapshot = true;
+            const rawMembers = Array.isArray(remote.members)
+              ? remote.members
+              : (remote.members && typeof remote.members === 'object' ? Object.values(remote.members) : null);
+
+            appState = {
+              ...appState,
+              superAdminCode: (remote.superAdminCode || appState.superAdminCode).trim().toUpperCase(),
+              activeMonth: (remote.activeMonth || appState.activeMonth).trim(),
+              tracks: Array.isArray(remote.tracks) && remote.tracks.length ? remote.tracks : appState.tracks,
+              members: rawMembers ? rawMembers.map(normalizeMemberObject) : appState.members,
+              criteria: Array.isArray(remote.criteria) && remote.criteria.length ? remote.criteria : appState.criteria,
+              design: { ...DEFAULT_DESIGN, ...appState.design, ...(remote.design || {}) },
+              submissions: Array.isArray(remote.submissions) ? remote.submissions : appState.submissions,
+              updatedAt: remoteTime || Date.now(),
+              _syncedFromCloud: true
+            };
+
+            try {
+              localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(appState));
+              if (appState.design.customLogo) {
+                localStorage.setItem(STORAGE_KEYS.CUSTOM_LOGO, appState.design.customLogo);
+              } else {
+                localStorage.removeItem(STORAGE_KEYS.CUSTOM_LOGO);
+              }
+            } catch (_) {}
 
             if (currentSession && currentSession.type === 'member') {
               const updatedMe = appState.members.find(m => m.id === currentSession.member.id);
@@ -1681,14 +1732,9 @@ const remote = snap.data() || {};
                 return;
               }
               currentSession.member = normalizeMemberObject(updatedMe);
-              applyPermissionsToHeader();
-              renderGrantedPermissionsPanel();
             }
 
-            applyDesignToDOM();
-            if (currentSession) {
-              switchMode(appState.mode);
-            }
+            refreshAllOpenViewsFromState();
             isApplyingRemoteSnapshot = false;
             showToast('تم استلام تحديث مباشر من السحابة', 'info');
           }
@@ -1736,18 +1782,20 @@ const remote = snap.data() || {};
         return;
       }
       appState.updatedAt = Date.now();
-      localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(appState));
+      try {
+        localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(appState));
+      } catch (_) {}
 
       firestoreDb
         .collection('life_makers_matrouh_eval')
         .doc('system_state_2027')
         .set({ ...appState }, { merge: true })
         .then(() => {
-          if (!silent) showToast('تمت مزامنة كافة البيانات والأكواد إلى السحابة فوراً', 'success');
+          if (!silent) showToast('تمت مزامنة كافة البيانات والأكواد والشعار إلى السحابة فوراً', 'success');
         })
         .catch((err) => {
           console.error(err);
-          if (!silent) showToast('فشل الرفع إلى Firestore — راجع قواعد قاعدة البيانات', 'error');
+          if (!silent) showToast('فشل الرفع إلى Firestore — راجع قواعد قاعدة البيانات أو حجم الشعار', 'error');
         });
     }
 
@@ -1762,14 +1810,14 @@ const remote = snap.data() || {};
       appState.superAdminCode = nextCode;
       saveState(true);
       renderGrantedPermissionsPanel();
-      showToast('تم تحديث كود السوبر أدمن الرئيسي وحفظه', 'success');
+      showToast('تم تحديث كود السوبر أدمن الرئيسي ومزامنته مع السحابة', 'success');
     }
 
     // =====================================================================
-    // التصميم والهوية البصرية
+    // التصميم والهوية البصرية (مع مزامنة الشعار في السحابة)
     // =====================================================================
     function applyDesignToDOM() {
-      const d = appState.design;
+      const d = appState.design || DEFAULT_DESIGN;
       document.documentElement.style.setProperty('--brand-primary', d.primaryColor || '#0b2545');
       document.documentElement.style.setProperty('--brand-accent', d.accentColor || '#d99b16');
       document.documentElement.style.setProperty('--page-bg', d.bgColor || '#f4f6fa');
@@ -1784,17 +1832,35 @@ const remote = snap.data() || {};
         subEl.textContent = d.subtitle || DEFAULT_DESIGN.subtitle;
       }
 
-      const customLogo = localStorage.getItem(STORAGE_KEYS.CUSTOM_LOGO);
+      const customLogo = d.customLogo || localStorage.getItem(STORAGE_KEYS.CUSTOM_LOGO) || '';
       const imgEl = document.getElementById('custom-brand-logo-img');
       const svgEl = document.getElementById('default-brand-svg');
-      if (customLogo && imgEl && svgEl) {
-        imgEl.src = customLogo;
-        imgEl.classList.remove('hidden');
-        svgEl.classList.add('hidden');
-      } else if (imgEl && svgEl) {
-        imgEl.src = '';
-        imgEl.classList.add('hidden');
-        svgEl.classList.remove('hidden');
+      const gateImgEl = document.getElementById('gate-custom-brand-logo-img');
+      const gateSvgEl = document.getElementById('gate-default-brand-svg');
+
+      if (customLogo) {
+        if (imgEl && svgEl) {
+          imgEl.src = customLogo;
+          imgEl.classList.remove('hidden');
+          svgEl.classList.add('hidden');
+        }
+        if (gateImgEl && gateSvgEl) {
+          gateImgEl.src = customLogo;
+          gateImgEl.classList.remove('hidden');
+          gateSvgEl.classList.add('hidden');
+        }
+      } else {
+        if (imgEl && svgEl) {
+          imgEl.src = '';
+          imgEl.classList.add('hidden');
+          svgEl.classList.remove('hidden');
+        }
+        if (gateImgEl && gateSvgEl) {
+          gateImgEl.src = '';
+          gateImgEl.classList.add('hidden');
+          gateSvgEl.classList.add('hidden');
+          gateSvgEl.classList.remove('hidden');
+        }
       }
     }
 
@@ -1806,33 +1872,77 @@ const remote = snap.data() || {};
       document.getElementById('design-bg-color').value = appState.design.bgColor || '#f4f6fa';
     }
 
-    function handleCustomLogoUpload(event) {
-      if (!hasPermission('manageDesign')) return;
-      const file = event.target.files?.[0];
-      if (!file) return;
-      if (file.size > 1024 * 1024 * 1.5) {
-        showToast('حجم الشعار كبير، يُفضل أقل من 1.5 ميجابايت', 'warning');
-        return;
-      }
+    function compressLogoDataUrl(file, callback) {
       const reader = new FileReader();
       reader.onload = function (e) {
-        localStorage.setItem(STORAGE_KEYS.CUSTOM_LOGO, e.target.result);
-        applyDesignToDOM();
-        showToast('تم تحديث شعار النظام', 'success');
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 256;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressed = canvas.toDataURL('image/png', 0.85);
+          callback(compressed);
+        };
+        img.onerror = function () {
+          callback(e.target.result);
+        };
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
+    function handleCustomLogoUpload(event) {
+      if (!hasPermission('manageDesign')) return;
+      const file = event.target.files?.[0];
+      if (!file) return;
+      if (file.size > 1024 * 1024 * 2) {
+        showToast('حجم الشعار كبير، يُفضل أقل من 2 ميجابايت', 'warning');
+        return;
+      }
+      compressLogoDataUrl(file, function (logoDataUrl) {
+        appState.design = {
+          ...appState.design,
+          customLogo: logoDataUrl
+        };
+        try {
+          localStorage.setItem(STORAGE_KEYS.CUSTOM_LOGO, logoDataUrl);
+        } catch (_) {}
+        saveState(true);
+        applyDesignToDOM();
+        showToast('تم تحديث شعار النظام ومزامنته مع السحابة للجميع', 'success');
+      });
+    }
+
     function clearCustomLogo() {
       if (!hasPermission('manageDesign')) return;
+      appState.design = {
+        ...appState.design,
+        customLogo: ''
+      };
       localStorage.removeItem(STORAGE_KEYS.CUSTOM_LOGO);
+      saveState(true);
       applyDesignToDOM();
-      showToast('تمت إزالة الشعار المخصص', 'info');
+      showToast('تمت إزالة الشعار المخصص للجميع', 'info');
     }
 
     function saveDesignConfig() {
       if (!hasPermission('manageDesign')) return;
       appState.design = {
+        ...appState.design,
         title: (document.getElementById('design-title-input').value || '').trim() || DEFAULT_DESIGN.title,
         subtitle: (document.getElementById('design-subtitle-input').value || '').trim() || DEFAULT_DESIGN.subtitle,
         primaryColor: document.getElementById('design-primary-color').value || '#0b2545',
@@ -1842,17 +1952,17 @@ const remote = snap.data() || {};
       saveState(true);
       applyDesignToDOM();
       closeModal('design-modal');
-      showToast('تم حفظ إعدادات التصميم بنجاح', 'success');
+      showToast('تم حفظ إعدادات التصميم ومزامنتها بنجاح', 'success');
     }
 
     function resetDefaultDesign() {
       if (!hasPermission('manageDesign')) return;
-      appState.design = { ...DEFAULT_DESIGN };
+      appState.design = { ...DEFAULT_DESIGN, customLogo: '' };
       localStorage.removeItem(STORAGE_KEYS.CUSTOM_LOGO);
       saveState(true);
       applyDesignToDOM();
       populateDesignForm();
-      showToast('تمت استعادة هوية صناع الحياة الافتراضية', 'info');
+      showToast('تمت استعادة هوية صناع الحياة الافتراضية للجميع', 'info');
     }
 
     // =====================================================================
@@ -1872,8 +1982,7 @@ const remote = snap.data() || {};
         targetMode = 'admin';
       }
 
-      appState.mode = targetMode;
-      saveState(false);
+      currentViewMode = targetMode;
 
       const memberView = document.getElementById('member-view');
       const adminView = document.getElementById('admin-view');
@@ -1913,12 +2022,16 @@ const remote = snap.data() || {};
 
     function renderSuperAdminView() {
       const codeInp = document.getElementById('superadmin-code-input');
-      if (codeInp) codeInp.value = appState.superAdminCode || DEFAULT_SUPER_ADMIN_CODE;
+      if (codeInp && document.activeElement !== codeInp) {
+        codeInp.value = appState.superAdminCode || DEFAULT_SUPER_ADMIN_CODE;
+      }
 
       const toggleEl = document.getElementById('cloud-sync-enabled-toggle');
       const cfgArea = document.getElementById('firebase-config-textarea');
       if (toggleEl) toggleEl.checked = Boolean(cloudSettings.enabled);
-      if (cfgArea) cfgArea.value = cloudSettings.configText || '';
+      if (cfgArea && document.activeElement !== cfgArea) {
+        cfgArea.value = cloudSettings.configText || '';
+      }
 
       renderMembersList('superadmin-codes-inline-container');
     }
@@ -1930,6 +2043,9 @@ const remote = snap.data() || {};
       const showcaseEl = document.getElementById('public-criteria-showcase');
       const weightSumEl = document.getElementById('public-criteria-weight-sum');
       const weightedTotalEl = document.getElementById('public-criteria-weighted-total');
+      const countBadgeEl = document.getElementById('public-criteria-count-badge');
+
+      if (countBadgeEl) countBadgeEl.textContent = appState.criteria.length;
 
       const totalWeight = appState.criteria.reduce((acc, c) => acc + Number(c.weight || 0), 0);
       if (weightSumEl) weightSumEl.textContent = `${totalWeight}%`;
@@ -2512,7 +2628,7 @@ const remote = snap.data() || {};
       const hasSelfScores = sub.scores && Object.keys(sub.scores).length > 0 && sub.submittedAt !== 'لم يُرسل العضو تقييمه الذاتي بعد';
       const selfPct = hasSelfScores ? calculateWeightedScore(sub.scores || {}) : 0;
 
-      // تهيئة درجات المسؤول لكل بند (من المحفوظ سابقاً أو 0 للتقييم الجديد)
+      // تهيئة درجات المسؤول لكل بند
       draftManagerScores = {};
       draftManagerItemNotes = {};
       appState.criteria.forEach(c => {
@@ -2766,7 +2882,7 @@ const remote = snap.data() || {};
       saveState(true);
       renderTracksList();
       renderAdminDashboard();
-      showToast(`تمت إضافة (${name})`, 'success');
+      showToast(`تمت إضافة (${name}) ومزامنتها`, 'success');
     }
 
     function updateTrack(index) {
@@ -2791,7 +2907,7 @@ const remote = snap.data() || {};
         renderMemberEntryView();
         renderGrantedPermissionsPanel();
       }
-      showToast('تم تحديث اسم الملف بنجاح', 'success');
+      showToast('تم تحديث اسم الملف بنجاح ومزامنته', 'success');
     }
 
     function deleteTrack(index) {
@@ -2808,7 +2924,7 @@ const remote = snap.data() || {};
       saveState(true);
       renderTracksList();
       renderAdminDashboard();
-      showToast(`تم حذف (${removed})`, 'info');
+      showToast(`تم حذف (${removed}) ومزامنة التغيير`, 'info');
     }
 
     // =====================================================================
@@ -2983,7 +3099,7 @@ const remote = snap.data() || {};
       renderMembersList('members-list-container');
       renderMembersList('superadmin-codes-inline-container');
       renderAdminDashboard();
-      showToast(`تمت إضافة الكود (${code}) وتطبيق صلاحياته فوراً`, 'success');
+      showToast(`تمت إضافة الكود (${code}) وتطبيق صلاحياته في السحابة فوراً`, 'success');
     }
 
     function updateMember(idx) {
@@ -3026,7 +3142,7 @@ const remote = snap.data() || {};
       renderMembersList('members-list-container');
       renderMembersList('superadmin-codes-inline-container');
       renderAdminDashboard();
-      showToast('تم حفظ تعديلات الكود والصلاحيات', 'success');
+      showToast('تم حفظ تعديلات الكود والصلاحيات ومزامنتها', 'success');
     }
 
     function toggleMemberActive(idx) {
@@ -3050,7 +3166,7 @@ const remote = snap.data() || {};
       renderMembersList('members-list-container');
       renderMembersList('superadmin-codes-inline-container');
       renderAdminDashboard();
-      showToast(`تم حذف الكود (${removed.code})`, 'info');
+      showToast(`تم حذف الكود (${removed.code}) ومزامنة الحذف`, 'info');
     }
 
     function copyTextToClipboard(text) {
@@ -3194,7 +3310,7 @@ const remote = snap.data() || {};
       if (currentSession) {
         renderMemberEntryView();
       }
-      showToast('تم حفظ البنود والأوزان وتحديث النظام بالكامل', 'success');
+      showToast('تم حفظ البنود والأوزان وتحديث النظام بالكامل في السحابة', 'success');
     }
 
     // =====================================================================
@@ -3245,12 +3361,8 @@ const remote = snap.data() || {};
             updatedAt: Date.now()
           };
           saveState(true);
-          applyDesignToDOM();
-          if (currentSession) {
-            renderGrantedPermissionsPanel();
-            switchMode(appState.mode);
-          }
-          showToast('تمت استعادة النسخة الاحتياطية بنجاح', 'success');
+          refreshAllOpenViewsFromState();
+          showToast('تمت استعادة النسخة الاحتياطية ومزامنتها بنجاح', 'success');
         } catch (err) {
           showToast('تعذر قراءة ملف JSON', 'error');
         } finally {
