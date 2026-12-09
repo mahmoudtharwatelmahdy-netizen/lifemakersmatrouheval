@@ -1334,7 +1334,7 @@
         return;
       }
 
-      const member = appState.members.find(m => (m.code || '').trim().toUpperCase() === rawCode);
+      const member = appState.members.find(m => (m.code || '').trim().toUpperCase() === rawCode.trim().toUpperCase());
       if (!member) {
         errEl.textContent = 'الكود غير صحيح أو غير مسجل.';
         errEl.classList.remove('hidden');
